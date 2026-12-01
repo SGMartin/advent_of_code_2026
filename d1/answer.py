@@ -6,12 +6,12 @@ with open("input.txt", "r") as inventory_ids:
 # Find the three most common inventory ids, ranked in descending order by frequency
 counter = collections.Counter(inventory_ids)
 
-# Get the three most common inventory ids and multiply them together
-part_1_answer = counter.most_common(3)[0][0] * counter.most_common(3)[1][0] * counter.most_common(3)[2][0]
 
+top_three_most_common = counter.most_common(3)
+top_three_less_common = counter.most_common()[-3:]
+
+part_1_answer = top_three_most_common[0][0] * top_three_most_common[1][0] * top_three_most_common[2][0]
 print(f"Part 1 answer is: {part_1_answer}")
 
-# Part 2 is the same, but multiplying the three least common inventory ids together instead
-part_2_answer = counter.most_common()[-3:][-1][0] * counter.most_common()[-3:][-2][0] * counter.most_common()[-3:][-3][0]
-
+part_2_answer = top_three_less_common[-1][0] * top_three_less_common[-2][0] * top_three_less_common[-3][0]
 print(f"Part 2 answer is: {part_2_answer}")
