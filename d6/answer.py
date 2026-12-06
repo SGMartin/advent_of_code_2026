@@ -114,6 +114,11 @@ def solve_part_two(lights: list, anchor_set: dict, light_id: int) -> tuple:
             current_known_positions = list(light_positions)
 
             for known_light in current_known_positions:
+
+                # If all neighbours are already known, skip to the next ireation
+                if all(neigh in light_positions for neigh in light_grid[known_light]):
+                    continue
+
                 for a_light, b_light in combinations(light_grid[known_light], 2):
 
                     if is_orthogonal_pair(known_light, (a_light, b_light), light_grid):
